@@ -17,7 +17,7 @@ jobs:
     # measured yet, so this leaves room rather than guessing tight.
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v7
         # Pinned: unpinned, uv takes the runner's own python3, which moved to 3.14 on
         # 2026-11-12, and spaCy (the pii extra) publishes no 3.14 wheel, so the install
