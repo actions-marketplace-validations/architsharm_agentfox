@@ -9,7 +9,7 @@ jobs:
   backend-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v7
         # Pinned: unpinned, uv takes the runner's own python3, which moved to 3.14 on
         # 2026-11-12, and spaCy (the pii extra) publishes no 3.14 wheel, so the install
@@ -41,7 +41,7 @@ jobs:
   enterprise-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v7
         # Pinned: unpinned, uv takes the runner's own python3, which moved to 3.14 on
         # 2026-11-12, and spaCy (the pii extra) publishes no 3.14 wheel, so the install
@@ -60,7 +60,7 @@ jobs:
       run:
         working-directory: dashboard
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7
         with:
           node-version: "20"
@@ -84,7 +84,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v7
       # Pinned, and pinned to the version the repo was actually cleaned with.
       # `ruff format` output differs between releases, so an unpinned
@@ -102,7 +102,7 @@ jobs:
   docker-smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: docker/setup-buildx-action@v3
       - uses: docker/build-push-action@v7
         with:
@@ -117,7 +117,7 @@ jobs:
   github-action:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: A repository with a trifecta
         run: |
           mkdir -p "$RUNNER_TEMP/sample"
@@ -140,7 +140,7 @@ jobs:
   vendored-wheel-freshness:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
       - name: Fail if src/agentfox changed without rebuilding the vendored wheels
